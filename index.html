@@ -199,7 +199,8 @@
             <div class="is-size-5 publication-authors">
               <span class="author-block"><sup>1</sup>Rutgers University</span>
               <span class="author-block"><sup>2</sup>University of Ontario Institute of Technology</span><span class="author-block"><sup>3</sup>Roblox</span><br>
-              <span class="author-block"><b>EMNLP 2025</b></span>
+              <span class="author-block"><b>EMNLP 2025</b></span><br>
+              <span class="author-block"><i class="fas fa-award"></i>&nbsp;<b>SAC Highlight Award</b></span>
             </div>
 
             <div class="column has-text-centered">
@@ -436,35 +437,6 @@
 
 
 
-<!-- Game demo -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="is-centered has-text-centered column">
-      <h2 class="title">Game Demo</h2>
-      <div class="subtitle has-text-centered">
-        <p>Try playing the demo game with <b>Cardiverse-generated</b> AI opponents! The source code for the demo game is available in the <a href="https://github.com/danruili/Cardiverse/tree/website" target="_blank">website branch</a> of the Cardiverse GitHub repository.</p>
-      </div>
-    </div>
-    <div class="has-text-centered mb-2">
-      <button id="game-demo-fullscreen-btn" class="button is-small is-dark" type="button">
-        Full Screen Mode
-      </button>
-    </div>
-    <div id="game-demo-container" style="width: 100%; height: 500px; overflow: hidden; border-radius: 8px;">
-      <iframe
-        src="static/gameDemo/game.html"
-        title="Cardiverse Game Demo"
-        allowfullscreen
-        allow="fullscreen"
-        width="166.67%"
-        height="833"
-        style="border: 0; transform: scale(0.6); transform-origin: top left;">
-      </iframe>
-    </div>
-  </div>
-</section>
-<!-- End game demo -->
-
 <!--BibTex citation -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
@@ -594,49 +566,5 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      var fullscreenButton = document.getElementById('game-demo-fullscreen-btn');
-      var gameContainer = document.getElementById('game-demo-container');
-      var gameFrame = gameContainer ? gameContainer.querySelector('iframe') : null;
-
-      if (!fullscreenButton || !gameContainer || !gameFrame) {
-        return;
-      }
-
-      function setEmbeddedMode() {
-        gameContainer.style.height = '500px';
-        gameFrame.style.width = '166.67%';
-        gameFrame.style.height = '833px';
-        gameFrame.style.transform = 'scale(0.6)';
-      }
-
-      function setFullscreenMode() {
-        gameContainer.style.height = '100%';
-        gameFrame.style.width = '100%';
-        gameFrame.style.height = '100%';
-        gameFrame.style.transform = 'scale(1)';
-      }
-
-      fullscreenButton.addEventListener('click', function () {
-        if (document.fullscreenElement) {
-          document.exitFullscreen();
-          return;
-        }
-        gameContainer.requestFullscreen();
-      });
-
-      document.addEventListener('fullscreenchange', function () {
-        var isGameFullscreen = document.fullscreenElement === gameContainer;
-        fullscreenButton.textContent = isGameFullscreen ? 'Exit Full Screen' : 'Full Screen';
-
-        if (isGameFullscreen) {
-          setFullscreenMode();
-        } else {
-          setEmbeddedMode();
-        }
-      });
-    })();
-  </script>
   </body>
   </html>
